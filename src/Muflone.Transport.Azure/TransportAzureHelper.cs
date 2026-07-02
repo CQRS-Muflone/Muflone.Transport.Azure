@@ -1,7 +1,9 @@
 ﻿using Azure.Messaging.ServiceBus;
 using Microsoft.Extensions.DependencyInjection;
+using Muflone.Messages;
 using Muflone.Persistence;
 using Muflone.Transport.Azure.Abstracts;
+using Muflone.Transport.Azure.Consumers;
 using Muflone.Transport.Azure.Factories;
 using Muflone.Transport.Azure.Models;
 
@@ -23,7 +25,12 @@ public static class TransportAzureHelper
 		services.AddSingleton<IServiceBusSenderFactory, ServiceBusSenderFactory>();
 		services.AddSingleton<IServiceBus, ServiceBus>();
 		services.AddSingleton<IEventBus, ServiceBus>();
-		
+
+		// Handler-based registration: allows to register command/event handlers directly, without wrapping them in a Consumer
+		services.AddSingleton<IMessageSubscriber, AzureServiceBusSubscriber>();
+		services.AddHostedService<MessageHandlersStarter>();
+
+		// Consumer-based registration: kept for backward compatibility
 		services.AddHostedService<AzureBrokerStarter>();
 
 		return services;
