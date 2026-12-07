@@ -2,7 +2,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Muflone.Messages;
 using Muflone.Persistence;
-using Muflone.Transport.Azure.Abstracts;
 using Muflone.Transport.Azure.Consumers;
 using Muflone.Transport.Azure.Factories;
 using Muflone.Transport.Azure.Models;
